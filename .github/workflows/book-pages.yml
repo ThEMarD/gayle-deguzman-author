@@ -36,4 +36,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add books
           git commit -m "Rebuild book share pages from the book list [skip ci]"
-          git push
+          git push origin HEAD:main
