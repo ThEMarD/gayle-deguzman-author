@@ -67,7 +67,7 @@
   const statPublished = $("#statPublished");
   if (statPublished) statPublished.textContent = String(published.length);
   const statTotal = $("#statTotal");
-  if (statTotal) statTotal.textContent = "22";
+  if (statTotal) statTotal.textContent = String(BOOKS.length);
 
   /* ---------- Book grid ---------- */
 

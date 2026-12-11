@@ -52,8 +52,7 @@ const BOOKS = [
     cover: "assets/img/covers/unrequited-love.jpg",
     palette: "ink",
     label: "About the book",
-    desc: "",
-    note: "The publisher never wrote a description for this book. Read the opening pages free on Amazon."
+    desc: "Jasmine loved Zachary from afar, but he did not feel the same way. He moved to New York without saying goodbye. When their paths cross again, Zach meets a difficult subordinate — and Jasmine must decide if she can forgive him.\n\nHer friend Suzy urges her to look for love with Liam, a tall, handsome friend of her brother. But Suzy has long carried a torch for Liam herself.\n\nUnrequited love always hurts, and no one can say if it will ever be returned."
   },
   {
     id: "many-faces-of-love",
@@ -178,9 +177,8 @@ const BOOKS = [
     isbn: "1960756737",
     cover: "assets/img/covers/in-so-many-ways.jpg",
     palette: "sand",
-    label: "About the book",
-    desc: "",
-    note: "This listing carries the author's biography but no story description. Read the opening pages free on Amazon."
+    label: "From the cover",
+    desc: "\u201cAttitude, time, and place are immaterial when love strikes one's heart. Winning a heart in so many ways is truly amazing!\u201d"
   },
   {
     id: "its-never-too-late",
@@ -263,7 +261,7 @@ const BOOKS = [
     isbn: "",
     palette: "navy",
     label: "Coming soon",
-    desc: "Announced on her earlier website and not published yet. Details will follow."
+    desc: "Gayle announced this title on her earlier website. It has no publication date yet. Write to her for news about it."
   },
   {
     id: "sometimes-love-aint-enough",
@@ -276,6 +274,6 @@ const BOOKS = [
     isbn: "",
     palette: "wine",
     label: "Coming soon",
-    desc: "Announced on her earlier website and not published yet. Details will follow."
+    desc: "Gayle announced this title on her earlier website. It has no publication date yet. Write to her for news about it."
   }
 ];
