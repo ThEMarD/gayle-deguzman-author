@@ -23,7 +23,15 @@
 
   /* ---------- Covers ---------- */
 
-  function coverHTML(book) {
+  function coverHTML(book, eager) {
+    if (book.cover) {
+      return `
+      <span class="cover cover--photo">
+        <img src="${esc(book.cover)}" alt="" width="600" height="900"
+             loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}>
+      </span>`;
+    }
+
     return `
       <span class="cover" data-palette="${esc(book.palette || "wine")}">
         <span class="cover-kicker">A Novel</span>
@@ -41,7 +49,7 @@
   if (heroFan) {
     ["love-unexpectedly", "after-all-these-years", "tomorrow-never-ends"].forEach((id) => {
       const book = BOOKS.find((b) => b.id === id);
-      if (book) heroFan.insertAdjacentHTML("beforeend", coverHTML(book));
+      if (book) heroFan.insertAdjacentHTML("beforeend", coverHTML(book, true));
     });
   }
 
@@ -131,7 +139,7 @@
   function openBook(book) {
     if (!dialog) return;
 
-    dCover.innerHTML = coverHTML(book);
+    dCover.innerHTML = coverHTML(book, true);
     dTitle.textContent = book.title;
 
     dSub.innerHTML =

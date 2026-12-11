@@ -21,6 +21,7 @@ const BOOKS = [
     pages: null,
     formats: "Paperback · Kindle",
     isbn: "1956949305",
+    cover: "assets/img/covers/after-all-these-years.jpg",
     palette: "wine",
     label: "About the book",
     desc: "Her lover disappeared from her life. Where was he for seven long, lonely years?\n\nAnna Fontell — once Belle LaFonte — is a witty account specialist paired with Mason Fletcher, a handsome co-manager, under the watchful eye of Hugh Martin. A love triangle follows. Then the elusive owner of the company walks into the LA office, and Anna is stunned to see him again.\n\nWho is the formidable Bradford Lede? And why is she afraid of him?"
@@ -34,6 +35,7 @@ const BOOKS = [
     pages: 239,
     formats: "Paperback · Kindle",
     isbn: "1956949399",
+    cover: "assets/img/covers/love-beckons.jpg",
     palette: "rose",
     label: "About the book",
     desc: "Carla Watson was devotedly in love with Brian, but his cousin Kevin was smitten with her and wanted to marry her. Then a freak accident trapped her in a basement elevator with Jake, an engineer, for eighteen hours — and Jake proposed a marriage without love to avoid a scandal.\n\nShe agreed, lost her freedom, and lived under his strict, uncompromising standards. When Kevin comes back from a covert mission to claim her promise, the secrets she kept are threatened with exposure."
@@ -47,6 +49,7 @@ const BOOKS = [
     pages: 264,
     formats: "Paperback · Kindle",
     isbn: "1956949461",
+    cover: "assets/img/covers/unrequited-love.jpg",
     palette: "ink",
     label: "About the book",
     desc: "",
@@ -61,6 +64,7 @@ const BOOKS = [
     pages: 214,
     formats: "Paperback · Kindle",
     isbn: "1956949658",
+    cover: "assets/img/covers/many-faces-of-love.jpg",
     palette: "plum",
     label: "From the author",
     desc: "\u201cLove is an emotion, ubiquitous, encompassing from the highest to the lowest level of life. It is incomprehensible and unrelenting, engaging and intoxicating, tender and sweet, warm and intense, complex and mysterious.\n\nIt has many faces, sizes, shades and forms, from the most beautiful euphoric tendrils to its worst tragic clutches. It is a seed begotten; it grows when nurtured, it fades when spurned, and it is tragic when scorned.\u201d"
@@ -74,6 +78,7 @@ const BOOKS = [
     pages: 215,
     formats: "Paperback · Kindle",
     isbn: "195694978X",
+    cover: "assets/img/covers/looking-for-love.jpg",
     palette: "sage",
     label: "Opening lines",
     desc: "Meghan Laverne, 23, pretty, perky and attractive, was a little aloof for someone living alone in Manhattan, Los Angeles County. She managed her bookstore, located below her living quarters, after finishing her journalism degree at Long Beach Cal State.\n\nHer parents died in an airplane crash not long ago, leaving her a substantial inheritance. She was well off even without working, but she loved books, and the time spent reading was precious to her. The bookstore was a way to pass the time."
@@ -87,6 +92,7 @@ const BOOKS = [
     pages: 347,
     formats: "Paperback · Hardcover · Kindle",
     isbn: "1956949844",
+    cover: "assets/img/covers/love-found-its-way-back.jpg",
     palette: "navy",
     label: "Opening lines",
     desc: "A handsome, middle-aged man walked in and noticed a woman in an attractive light yellow mini skirt, beige blouse, topped by a rust-colored blazer. She was standing by the counter near the stairway, waiting for someone to attend to her business.\n\nHe did not recognize her and wondered if she could be a new hire. He was surprised by a tap on his shoulder: \u201cMatt, looks like you have not met my assistant, want me to introduce you to her?\u201d"
@@ -100,6 +106,7 @@ const BOOKS = [
     pages: 162,
     formats: "Paperback · Hardcover · Kindle",
     isbn: "1956949917",
+    cover: "assets/img/covers/the-inconvenient-truth.jpg",
     palette: "sand",
     label: "Opening lines",
     desc: "She sat on a bench at the airport, feeling lost and overwhelmed by the multitude. She was unsure of her direction as she looked around. People from different countries milled and rushed all around to go their way.\n\nThough it seemed chaotic, she knew it was just a matter of a few more hours, and she would reach her destination. She took out an envelope from her handbag and checked the address, then approached a baggage handler and asked for directions."
@@ -113,6 +120,7 @@ const BOOKS = [
     pages: 162,
     formats: "Paperback · Kindle",
     isbn: "1960756044",
+    cover: "assets/img/covers/love-or-blind-obedience.jpg",
     palette: "terra",
     label: "Opening lines",
     desc: "\u201cWould I be caught drooling over some accomplished, handsome, or macho guy or by the arrows of cupid? No, ma'am,\u201d Thelma declared. \u201cAfter what happened in my life, I refused to be branded as a martyr or ever marry again. No matter how good a man could be, it's next to impossible to find a real nice one who would not change over time. I've lost faith, and I'm not willing to gamble the peace and quiet I've made of my life now. I don't need a second chance to love again.\u201d"
@@ -126,6 +134,7 @@ const BOOKS = [
     pages: 167,
     formats: "Paperback · Kindle",
     isbn: "196075615X",
+    cover: "assets/img/covers/a-compromise.jpg",
     palette: "navy",
     label: "Opening lines",
     desc: "During weekends, Paul took Beatrice to his office to explain the setup and the work-related things she had to get familiar with, such as the responsibilities and duties included in her employment.\n\nThat way she did not need to be trained by any other employee; he took responsibility over her employment. She would be an all-around assistant, designated as an employee at large in all office work. Paul secured the deal with Sir Pierce, who was touched by Beatrice's courage and fortitude."
@@ -139,6 +148,7 @@ const BOOKS = [
     pages: 169,
     formats: "Paperback · Kindle",
     isbn: "1960756249",
+    cover: "assets/img/covers/one-moment-in-time.jpg",
     palette: "wine",
     label: "Opening lines",
     desc: "\u201cYou are not worthy to be my wife! Give me back the engagement and wedding rings, and I will have this sham of a marriage annulled. We'll forget this ever happened, never, not in any one moment in time between us!\u201d"
@@ -152,6 +162,7 @@ const BOOKS = [
     pages: 203,
     formats: "Paperback · Kindle",
     isbn: "1960756621",
+    cover: "assets/img/covers/a-second-chance.jpg",
     palette: "rose",
     label: "About the book",
     desc: "We are always searching for a second chance — to recapture love, happiness, or success.\n\nAfter an unpleasant encounter with Emerson, Dawn discovered that he was a powerful AVP of the company she now worked for. It resurrected the pain of her unrequited love for Emerson, who ignored her in college while chasing his dreams and left her behind. Even true devotion could not let Dawn release her deep feeling about the estrangement.\n\nFollow how a second chance at love could change the course of their lives."
@@ -165,6 +176,7 @@ const BOOKS = [
     pages: 194,
     formats: "Paperback · Kindle",
     isbn: "1960756737",
+    cover: "assets/img/covers/in-so-many-ways.jpg",
     palette: "sand",
     label: "About the book",
     desc: "",
@@ -179,6 +191,7 @@ const BOOKS = [
     pages: 319,
     formats: "Paperback · Hardcover · Kindle",
     isbn: "B0DFTN46FX",
+    cover: "assets/img/covers/its-never-too-late.jpg",
     palette: "sage",
     label: "From the author",
     desc: "What will be the fate of the protagonists in a seductive scenario that makes a confrontation worth solving, to gain a peaceful coexistence for people moving forward in their lives?\n\nOnly in reading the book can one know the finality, and enjoy the vibe of this provocative story."
@@ -192,6 +205,7 @@ const BOOKS = [
     pages: 228,
     formats: "Paperback · Hardcover · Kindle",
     isbn: "B0F6VTW26H",
+    cover: "assets/img/covers/tomorrow-never-ends.jpg",
     palette: "ink",
     label: "About the book",
     desc: "We're pawns on a board of life, tossed at whatever comes, but at the end of a rainbow the splendor comes with a force to reckon.\n\nEmma was upset not because Dane lied to her, but because it was time she had to stop loving him — and that was the worst thing. The decision to leave him for good was final, so that she could move on. It was a wake-up call for Dane, and it led him in a different direction."
@@ -205,6 +219,7 @@ const BOOKS = [
     pages: null,
     formats: "Kindle · Paperback",
     isbn: "B0DVX87CLZ",
+    cover: "assets/img/covers/love-unexpectedly.jpg",
     palette: "rose",
     label: "About the book",
     desc: "Audrey Starr guards her heart carefully — until Ivan Greenfield, a charmer with a complicated past, and Kyle Peters, her enigmatic boss, stir feelings she had long suppressed.\n\nWorkplace pressure and divided loyalty force her to question her own rules. Love arrives when she least expects it."
@@ -218,6 +233,7 @@ const BOOKS = [
     pages: 262,
     formats: "Paperback · Hardcover · Kindle",
     isbn: "B0GGJ2Z58S",
+    cover: "assets/img/covers/separate-lives.jpg",
     palette: "plum",
     label: "About the book",
     desc: "Forced into a hasty marriage to protect a secret, Rowen hopes that love will grow. But her husband Kent insists on a marriage in name only.\n\nA slow-burn story about surviving a cold marriage, and about reclaiming dignity, trust and love."
@@ -231,6 +247,7 @@ const BOOKS = [
     pages: 259,
     formats: "Kindle · Paperback",
     isbn: "B0HBZGG8JS",
+    cover: "assets/img/covers/no-retreat-from-love.jpg",
     palette: "terra",
     label: "About the book",
     desc: "Cher Janine Rose returns after five years to Jack, the man who once held her heart and then vanished without an explanation.\n\nNow he asks for her help, not her forgiveness. She must decide whether a broken love can ever be trusted again."

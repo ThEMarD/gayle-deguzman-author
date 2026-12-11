@@ -653,6 +653,21 @@ h2 em, .section-head h2 em {
   border-radius: 2px;
   box-shadow: 0 12px 26px -16px rgba(38, 20, 27, 0.6);
 }
+.cover--photo {
+  padding: 0;
+  background: #e7ded2;
+}
+.cover--photo::before,
+.cover--photo::after { display: none; }
+.cover--photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .cover::before {
   content: "";
   position: absolute;
