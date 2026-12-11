@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://themard.github.io/gayle-deguzman-author/sitemap.xml

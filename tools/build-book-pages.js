@@ -1,12 +1,14 @@
-/* Book share pages — one small page per book, built from the book list.
+/* Book share pages and sitemap — built from the book list.
 
    The book list in assets/js/books.js is the only source. Every title,
    cover, date and description on books/<id>.html comes from there, so a
-   change in the list can never leave an old share page behind.
+   change in the list can never leave an old share page behind. The same
+   run writes sitemap.xml (home page + all book pages), so Google always
+   gets the right list of links.
 
    Usage (from the project root):
-     node tools/build-book-pages.js           write the pages
-     node tools/build-book-pages.js --check   report pages that are out of date
+     node tools/build-book-pages.js           write the pages and the sitemap
+     node tools/build-book-pages.js --check   report files that are out of date
 */
 
 const fs = require("fs");
@@ -16,6 +18,7 @@ const vm = require("vm");
 const root = path.resolve(__dirname, "..");
 const base = "https://themard.github.io/gayle-deguzman-author/";
 const outDir = path.join(root, "books");
+const sitemapFile = path.join(root, "sitemap.xml");
 
 const checkOnly = process.argv.includes("--check");
 
@@ -102,9 +105,26 @@ function pageHTML(book) {
 `;
 }
 
+function sitemapXML(books) {
+  const urls = [
+    { loc: base, priority: "1.0" },
+    ...books.map((book) => ({
+      loc: base + "books/" + book.id + ".html",
+      priority: book.status === "coming" ? "0.6" : "0.8",
+    })),
+  ];
+  const body = urls
+    .map((url) => `  <url>\n    <loc>${esc(url.loc)}</loc>\n    <priority>${url.priority}</priority>\n  </url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
 function main() {
   const books = loadBooks();
   const expected = new Map(books.map((book) => [book.id + ".html", pageHTML(book)]));
+  const sitemap = sitemapXML(books);
+  const sitemapChanged =
+    !fs.existsSync(sitemapFile) || fs.readFileSync(sitemapFile, "utf8") !== sitemap;
 
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
   const existing = fs
@@ -121,16 +141,17 @@ function main() {
     else if (fs.readFileSync(file, "utf8") !== html) changed.push(name);
   }
 
-  const problems = missing.length + changed.length + stale.length;
+  const problems = missing.length + changed.length + stale.length + (sitemapChanged ? 1 : 0);
 
   if (checkOnly) {
     if (problems === 0) {
-      console.log(`OK: ${expected.size} book pages match the book list.`);
+      console.log(`OK: ${expected.size} book pages and sitemap.xml match the book list.`);
       return;
     }
     if (missing.length) console.log("Missing:", missing.join(", "));
     if (changed.length) console.log("Out of date:", changed.join(", "));
     if (stale.length) console.log("No longer in the book list:", stale.join(", "));
+    if (sitemapChanged) console.log("Out of date: sitemap.xml");
     console.log("Run: node tools/build-book-pages.js");
     process.exitCode = 1;
     return;
@@ -140,9 +161,11 @@ function main() {
     fs.writeFileSync(path.join(outDir, name), html);
   }
   for (const name of stale) fs.unlinkSync(path.join(outDir, name));
+  if (sitemapChanged) fs.writeFileSync(sitemapFile, sitemap);
 
   console.log(
-    `Book pages: ${expected.size} written (${changed.length} updated, ${missing.length} new, ${stale.length} removed).`
+    `Book pages: ${expected.size} written (${changed.length} updated, ${missing.length} new, ${stale.length} removed). ` +
+      `Sitemap: ${expected.size + 1} links, ${sitemapChanged ? "written" : "unchanged"}.`
   );
 }
 

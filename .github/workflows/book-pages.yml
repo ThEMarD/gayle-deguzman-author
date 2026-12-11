@@ -6,6 +6,7 @@ on:
     paths:
       - "assets/js/books.js"
       - "tools/build-book-pages.js"
+      - "robots.txt"
       - ".github/workflows/book-pages.yml"
   workflow_dispatch:
 
@@ -24,16 +25,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Build the pages from the book list
+      - name: Build the pages and the sitemap from the book list
         run: node tools/build-book-pages.js
-      - name: Commit the pages if they changed
+      - name: Commit the files if they changed
         run: |
-          if git diff --quiet -- books && [ -z "$(git ls-files --others --exclude-standard books)" ]; then
-            echo "Book pages already match the book list."
+          if git diff --quiet -- books sitemap.xml && [ -z "$(git ls-files --others --exclude-standard books sitemap.xml)" ]; then
+            echo "Book pages and sitemap already match the book list."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add books
-          git commit -m "Rebuild book share pages from the book list [skip ci]"
+          git add books sitemap.xml
+          git commit -m "Rebuild book share pages and sitemap from the book list [skip ci]"
           git push origin HEAD:main
