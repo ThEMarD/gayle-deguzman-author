@@ -18,6 +18,47 @@
   const amazonUrl = (book) =>
     book.isbn ? `https://www.amazon.com/dp/${encodeURIComponent(book.isbn)}` : AUTHOR.amazon;
 
+  /* ---------- Share links ---------- */
+
+  const bookPageUrl = (id) =>
+    `${location.origin}${location.pathname.replace(/[^/]*$/, "")}books/${encodeURIComponent(id)}.html`;
+
+  function legacyCopy(text) {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.top = "-1000px";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {
+      ok = false;
+    }
+    field.remove();
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        () => true,
+        () => legacyCopy(text)
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function setBookInUrl(id) {
+    const path = id
+      ? `${location.pathname}?book=${encodeURIComponent(id)}`
+      : location.pathname;
+    history.replaceState(null, "", path + (location.hash || ""));
+  }
+
   const published = BOOKS.filter((b) => b.status === "published");
   const coming = BOOKS.filter((b) => b.status === "coming");
 
@@ -169,15 +210,19 @@
     if (book.status === "coming") {
       dActions.innerHTML = `<a class="btn" href="mailto:${AUTHOR.email}?subject=${encodeURIComponent(
         "About " + book.title
-      )}">Ask about this book</a>`;
+      )}">Ask about this book</a>
+        <button class="btn btn--ghost" type="button" data-copy-link>Copy link</button>`;
     } else {
       dActions.innerHTML = `
         <a class="btn" href="${amazonUrl(book)}" target="_blank" rel="noopener">View on Amazon
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--ghost" href="#contact">Contact Gayle</a>`;
+        <a class="btn btn--ghost" href="#contact">Contact Gayle</a>
+        <button class="btn btn--ghost" type="button" data-copy-link>Copy link</button>`;
     }
 
+    dialog.dataset.book = book.id;
+    setBookInUrl(book.id);
     dialog.showModal();
     document.body.style.overflow = "hidden";
   }
@@ -197,7 +242,32 @@
 
   dialog?.addEventListener("close", () => {
     document.body.style.overflow = "";
+    delete dialog.dataset.book;
+    setBookInUrl(null);
   });
+
+  dActions?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-copy-link]");
+    if (!btn || !dialog) return;
+    const id = dialog.dataset.book;
+    const link = id ? bookPageUrl(id) : location.href;
+    copyText(link).then((ok) => {
+      btn.textContent = ok ? "Link copied" : "Copy failed";
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = "Copy link";
+        btn.disabled = false;
+      }, 2200);
+    });
+  });
+
+  /* ---------- Book link on load ---------- */
+
+  const linkedId = new URLSearchParams(location.search).get("book");
+  if (linkedId) {
+    const linkedBook = BOOKS.find((b) => b.id === linkedId);
+    if (linkedBook) openBook(linkedBook);
+  }
 
   /* ---------- Header ---------- */
 
