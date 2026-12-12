@@ -70,12 +70,12 @@
     [400, 480, 600].map((w) => `${coverFile(cover, w)} ${w}w`).join(", ");
   const COVER_SIZES = "(max-width: 720px) 46vw, (max-width: 1100px) 30vw, 300px";
 
-  function coverHTML(book, eager) {
+  function coverHTML(book, eager, sizes = COVER_SIZES) {
     if (book.cover) {
       return `
       <span class="cover cover--photo">
         <img src="${esc(coverFile(book.cover, 480))}" srcset="${esc(coverSet(book.cover))}"
-             sizes="${COVER_SIZES}" alt="" width="600" height="900"
+             sizes="${sizes}" alt="" width="600" height="900"
              loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}>
       </span>`;
     }
@@ -187,7 +187,7 @@
   function openBook(book) {
     if (!dialog) return;
 
-    dCover.innerHTML = coverHTML(book, true);
+    dCover.innerHTML = coverHTML(book, true, "(max-width: 720px) 200px, 320px");
     dTitle.textContent = book.title;
 
     dSub.innerHTML =
