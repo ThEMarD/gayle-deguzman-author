@@ -103,7 +103,6 @@ function pageHTML(book, amazonStore, total) {
     .btn:hover, .btn:focus-visible { background: #55232b; }
     .btn--ghost:hover, .btn--ghost:focus-visible { background: #6d2233; color: #f6efe4; }
   </style>
-  <script>location.replace("../?book=${book.id}");</script>
 </head>
 <body>
   <main>
