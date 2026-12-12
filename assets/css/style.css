@@ -837,6 +837,8 @@ h2 em, .section-head h2 em {
   background: var(--cream-deep);
   border-top: 1px solid var(--line);
   padding: clamp(3.5rem, 7vw, 6rem) 0;
+  /* Leave room for the fixed header when a link jumps here. */
+  scroll-margin-top: 5.5rem;
 }
 .method-grid {
   display: grid;
