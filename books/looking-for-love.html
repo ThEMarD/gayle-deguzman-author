@@ -29,6 +29,11 @@
     h1 { font-size: 1.5rem; margin: 1.2rem 0 0.3rem; font-weight: 500; }
     p { margin: 0.2rem 0; color: #6b5b60; font-size: 0.95rem; }
     a { color: #6d2233; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 1.5rem 0 1rem; }
+    .btn { display: inline-block; padding: 0.7rem 1.3rem; border-radius: 999px; background: #6d2233; color: #f6efe4; text-decoration: none; font-size: 0.9rem; }
+    .btn--ghost { background: transparent; color: #6d2233; border: 1px solid #6d2233; }
+    .btn:hover, .btn:focus-visible { background: #55232b; }
+    .btn--ghost:hover, .btn--ghost:focus-visible { background: #6d2233; color: #f6efe4; }
   </style>
   <script>location.replace("../?book=looking-for-love");</script>
 </head>
@@ -37,6 +42,10 @@
     <img src="../assets/img/covers/looking-for-love.jpg" alt="Cover of Looking for Love by Gayle DeGuzman" width="240" height="360">
     <h1>Looking for Love</h1>
     <p>22 November 2022 · 215 pages</p>
+    <p class="actions">
+      <a class="btn" href="https://www.amazon.com/dp/195694978X" target="_blank" rel="noopener">View on Amazon</a>
+      <a class="btn btn--ghost" href="../#books">See all 19 books</a>
+    </p>
     <p><a href="../?book=looking-for-love">Open this book on Gayle's site</a></p>
   </main>
 </body>

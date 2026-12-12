@@ -26,11 +26,11 @@ function loadBooks() {
   const source = fs.readFileSync(path.join(root, "assets/js/books.js"), "utf8");
   const ctx = {};
   vm.createContext(ctx);
-  vm.runInContext(source + "\n;globalThis.BOOKS = BOOKS;", ctx);
+  vm.runInContext(source + "\n;globalThis.BOOKS = BOOKS; globalThis.AUTHOR = AUTHOR;", ctx);
   if (!Array.isArray(ctx.BOOKS) || ctx.BOOKS.length === 0) {
     throw new Error("No books found in assets/js/books.js");
   }
-  return ctx.BOOKS;
+  return { books: ctx.BOOKS, author: ctx.AUTHOR };
 }
 
 const esc = (s) =>
@@ -43,7 +43,7 @@ const flat = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
-function pageHTML(book) {
+function pageHTML(book, amazonStore, total) {
   const hasCover = Boolean(book.cover);
   const cover = hasCover ? base + book.cover : base + "assets/img/share-card.jpg";
   const width = hasCover ? 600 : 1200;
@@ -58,6 +58,13 @@ function pageHTML(book) {
   const meta = book.status === "coming"
     ? "Forthcoming"
     : book.date + " · " + (book.pages ? book.pages + " pages" : "Novel");
+
+  // A book without a listing goes to her Amazon store, so the page never
+  // sends a reader to a dead buy link.
+  const buyHref = book.isbn
+    ? "https://www.amazon.com/dp/" + encodeURIComponent(book.isbn)
+    : amazonStore;
+  const buyLabel = book.isbn ? "View on Amazon" : "See her books on Amazon";
 
   return `<!doctype html>
 <html lang="en">
@@ -90,6 +97,11 @@ function pageHTML(book) {
     h1 { font-size: 1.5rem; margin: 1.2rem 0 0.3rem; font-weight: 500; }
     p { margin: 0.2rem 0; color: #6b5b60; font-size: 0.95rem; }
     a { color: #6d2233; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 1.5rem 0 1rem; }
+    .btn { display: inline-block; padding: 0.7rem 1.3rem; border-radius: 999px; background: #6d2233; color: #f6efe4; text-decoration: none; font-size: 0.9rem; }
+    .btn--ghost { background: transparent; color: #6d2233; border: 1px solid #6d2233; }
+    .btn:hover, .btn:focus-visible { background: #55232b; }
+    .btn--ghost:hover, .btn--ghost:focus-visible { background: #6d2233; color: #f6efe4; }
   </style>
   <script>location.replace("../?book=${book.id}");</script>
 </head>
@@ -98,6 +110,10 @@ function pageHTML(book) {
     ${img}
     <h1>${esc(book.title)}</h1>
     <p>${esc(meta)}</p>
+    <p class="actions">
+      <a class="btn" href="${esc(buyHref)}" target="_blank" rel="noopener">${buyLabel}</a>
+      <a class="btn btn--ghost" href="../#books">See all ${total} books</a>
+    </p>
     <p><a href="../?book=${book.id}">Open this book on Gayle's site</a></p>
   </main>
 </body>
@@ -120,8 +136,12 @@ function sitemapXML(books) {
 }
 
 function main() {
-  const books = loadBooks();
-  const expected = new Map(books.map((book) => [book.id + ".html", pageHTML(book)]));
+  const { books, author } = loadBooks();
+  const amazonStore = author.amazon;
+  const total = books.length;
+  const expected = new Map(
+    books.map((book) => [book.id + ".html", pageHTML(book, amazonStore, total)])
+  );
   const sitemap = sitemapXML(books);
   const sitemapChanged =
     !fs.existsSync(sitemapFile) || fs.readFileSync(sitemapFile, "utf8") !== sitemap;
