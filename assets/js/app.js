@@ -64,11 +64,18 @@
 
   /* ---------- Covers ---------- */
 
+  // Small WebP copies keep a phone from downloading the full 600px cover.
+  const coverFile = (cover, width) => cover.replace(/\.jpg$/, `-${width}.webp`);
+  const coverSet = (cover) =>
+    [400, 480, 600].map((w) => `${coverFile(cover, w)} ${w}w`).join(", ");
+  const COVER_SIZES = "(max-width: 720px) 46vw, (max-width: 1100px) 30vw, 300px";
+
   function coverHTML(book, eager) {
     if (book.cover) {
       return `
       <span class="cover cover--photo">
-        <img src="${esc(book.cover)}" alt="" width="600" height="900"
+        <img src="${esc(coverFile(book.cover, 480))}" srcset="${esc(coverSet(book.cover))}"
+             sizes="${COVER_SIZES}" alt="" width="600" height="900"
              loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}>
       </span>`;
     }

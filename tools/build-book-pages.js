@@ -59,8 +59,11 @@ function pageHTML(book, amazonStore, total) {
   const pageUrl = base + "books/" + book.id + ".html";
   const title = book.title + " — Gayle DeGuzman";
   const alt = hasCover ? "Cover of " + book.title + " by Gayle DeGuzman" : "Gayle DeGuzman novels";
+  const coverFile = (width) => book.cover.replace(/\.jpg$/, "-" + width + ".webp");
   const img = hasCover
-    ? `<img src="../${book.cover}" alt="${esc(alt)}" width="240" height="360">`
+    ? `<img src="../${coverFile(480)}" srcset="${[400, 480, 600]
+        .map((w) => "../" + coverFile(w) + " " + w + "w")
+        .join(", ")}" sizes="min(240px, 60vw)" alt="${esc(alt)}" width="240" height="360" loading="eager" decoding="async">`
     : "";
   const meta = book.status === "coming"
     ? "Forthcoming"
